@@ -1,0 +1,46 @@
+{
+  "name": "megatron-shop",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "npm-run-all --parallel dev:frontend dev:backend",
+    "dev:frontend": "vite",
+    "dev:backend": "convex dev",
+    "build": "tsc -p tsconfig.json && vite build",
+    "typecheck": "tsc -p tsconfig.json && tsc -p convex",
+    "preview": "vite preview",
+    "setup:auth-keys": "node scripts/generate-auth-keys.mjs",
+    "seed": "convex run seed:run",
+    "test:e2e": "node scripts/e2e-workflow.mjs",
+    "check:local": "convex run readiness:check",
+    "check:prod": "convex run --prod readiness:check",
+    "deploy": "convex deploy --cmd \"npm run build\""
+  },
+  "dependencies": {
+    "@auth/core": "^0.41.3",
+    "@convex-dev/auth": "^0.0.100",
+    "clsx": "^2.1.1",
+    "convex": "^1.51.2",
+    "lucide-react": "^1.90.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7",
+    "recharts": "^3.11.3",
+    "sonner": "^2.0.8",
+    "zod": "^4.6.7",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "jose": "^6.3.1",
+    "npm-run-all": "^4.1.5",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~5.9",
+    "vite": "^8.4.2"
+  }
+}
